@@ -1,24 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HERLINA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrixaOG | Portofolio Tiwi</title>
+  <meta name="description" content="Portofolio Herlina Ayu Pertiwi (Tiwi), web developer frontend dan backend.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index1.css">
 </head>
 <body>
-    <header>
-        <h1>Halo, nama saya HERLINA</h1>
-        <nav>
-            <a href="#belajar">Belajar</a>
-            <a href="#target">Target</a>
-        </nav>
-    </header>
-    <h2>HOBBI</h2>
-    <ul>
-        <li>belajar</li>
-        <li>membaca</li>
-        <li>menulis</li>
-    </ul>
-    
+
+  <header class="header">
+    <a class="logo" href="#beranda">OrixaOG.</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#skill">Skill</a>
+      <a href="#musik">Musik</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Beranda -->
+    <section class="hero" id="beranda">
+      <p class="welcome">Selamat datang di portofolioku</p>
+      <h1>Hello, I'm <span class="warna">OrixaOG.</span></h1>
+      <p class="hero-role">Tapi kamu boleh panggil aku Tiwi.</p>
+      <p class="hero-sub">Web developer berumur 16 tahun yang mengerjakan frontend dan backend. Aku suka membuat website yang nyaman dibuka, termasuk di HP.</p>
+      <a class="btn" href="#tentang">Kenalan dulu</a>
+    </section>
+
+    <!-- Tentang -->
+    <section class="section" id="tentang">
+      <h2>Tentang <span class="warna">aku</span></h2>
+      <div class="about">
+        <div class="bio">
+          <p>Aku seorang anak yang ceria dan suka banget belajar hal baru. Setiap menemukan hal yang belum aku tahu, rasanya ingin langsung mencobanya.</p>
+          <p>Kalau lagi ingin istirahat, aku suka traveling ke laut atau tempat-tempat yang tenang. Suara ombak selalu bikin pikiran jadi lebih ringan.</p>
+        </div>
+        <dl class="info">
+          <div><dt>Nama lengkap</dt><dd>Herlina Ayu Pertiwi</dd></div>
+          <div><dt>Panggilan</dt><dd>Tiwi</dd></div>
+          <div><dt>Username</dt><dd>OrixaOG</dd></div>
+          <div><dt>Umur</dt><dd>16 tahun</dd></div>
+          <div><dt>Sekolah</dt><dd>SMA Negeri 1 Sekaran</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Skill -->
+    <section class="section" id="skill">
+      <h2>Yang bisa aku <span class="warna">kerjakan</span></h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Frontend</h3>
+          <p>Membuat tampilan website yang rapi, enak dibaca, dan menyesuaikan layar HP maupun laptop.</p>
+          <p class="tags">HTML · CSS · JavaScript</p>
+        </article>
+        <article class="card">
+          <h3>Backend</h3>
+          <p>Mengurus sisi server: menyimpan data, mengolah formulir, dan menghubungkan halaman dengan database.</p>
+          <p class="tags">Node.js · PHP · MySQL</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Musik -->
+    <section class="section" id="musik">
+      <h2>Musik <span class="warna">favorit</span></h2>
+      <div class="music">
+        <p>Lagu yang paling sering menemani aku ngoding dan jalan-jalan.</p>
+        <iframe
+          class="player"
+          src="https://open.spotify.com/embed/track/3rXS2AEXNADrIFyuY3F6RJ"
+          height="152"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Lagu favorit Tiwi di Spotify"></iframe>
+        <a class="music-link" href="https://open.spotify.com/intl-id/track/3rXS2AEXNADrIFyuY3F6RJ" target="_blank" rel="noopener noreferrer">Buka di aplikasi Spotify</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Herlina Ayu Pertiwi (OrixaOG). Dibuat dengan HTML dan CSS.</p>
+  </footer>
+
 </body>
 </html>

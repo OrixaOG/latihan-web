@@ -1,0 +1,170 @@
+/* ===== Warna & font (ubah di sini) ===== */
+:root {
+  --bg: #04121f;
+  --surface: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.12);
+  --ink: #eaf6ff;
+  --muted: #9db6c9;
+
+  /* warna bunglon: biru laut <-> hijau toska */
+  --ocean: #1e90ff;
+  --teal: #19d3a2;
+  --mix: linear-gradient(90deg, var(--ocean), var(--teal), var(--ocean));
+
+  --font-head: "Archivo Black", "Arial Black", Arial, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.1; margin: 0; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* Cahaya latar yang berubah pelan antara biru dan hijau */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 10%, rgba(30, 144, 255, .35), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(25, 211, 162, .28), transparent 70%);
+  animation: napas 12s ease-in-out infinite alternate;
+}
+@keyframes napas {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(-35deg); }
+}
+
+/* ===== Teks warna bunglon ===== */
+.warna {
+  background: var(--mix);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--ocean);
+  animation: geser 6s linear infinite;
+}
+@keyframes geser { to { background-position: 200% 0; } }
+
+/* ===== Header ===== */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  background: rgba(4, 18, 31, .8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-family: var(--font-head); font-size: 1.5rem; text-decoration: none;
+  background: var(--mix); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--ocean);
+  animation: geser 6s linear infinite;
+}
+.nav { display: flex; gap: 1.25rem; }
+.nav a { text-decoration: none; font-size: .9rem; font-weight: 700; }
+.nav a:hover { color: var(--teal); }
+
+/* ===== Layout ===== */
+main > section { padding-inline: clamp(1.25rem, 5vw, 4rem); }
+.section { max-width: 1000px; margin-inline: auto; padding-block: clamp(3.5rem, 9vw, 6rem); }
+.section > h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 2rem; }
+
+/* ===== Hero ===== */
+.hero {
+  max-width: 1000px; margin-inline: auto;
+  padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 5rem);
+}
+.welcome { color: var(--teal); font-weight: 700; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(2.8rem, 12vw, 6rem); margin: .5rem 0 1.25rem; }
+.hero h1 .warna { display: block; }
+.hero-role { font-size: clamp(1.2rem, 4vw, 1.7rem); font-weight: 700; margin-bottom: .5rem; }
+.hero-sub { max-width: 50ch; color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
+
+/* ===== Tombol ===== */
+.btn {
+  display: inline-block;
+  padding: .9rem 1.8rem; border-radius: 10px;
+  font-weight: 700; text-decoration: none; color: #04121f;
+  background: var(--mix); background-size: 200% 100%;
+  animation: geser 6s linear infinite;
+  box-shadow: 0 0 24px rgba(30, 144, 255, .45);
+  transition: transform .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+
+/* ===== Tentang ===== */
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: start; }
+.bio { max-width: 55ch; color: var(--muted); }
+.info {
+  margin: 0; padding: 1.5rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.info div { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.info div:last-child { border-bottom: 0; }
+.info dt { font-size: .85rem; color: var(--muted); }
+.info dd { margin: 0; font-weight: 700; }
+
+/* ===== Skill ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card {
+  padding: 1.75rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.card h3 { font-size: 1.4rem; margin-bottom: .75rem; }
+.card p { color: var(--muted); }
+.tags { color: var(--teal) !important; font-weight: 700; font-size: .9rem; margin-bottom: 0; }
+
+/* ===== Musik ===== */
+.music {
+  padding: 2rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.music p { color: var(--muted); max-width: 45ch; }
+.player {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 28px rgba(25, 211, 162, .25);
+}
+.music-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* ===== Footer ===== */
+.footer { padding: 2rem 1.25rem; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
+.footer p { margin: 0; }
+
+/* ===== Layar HP ===== */
+@media (max-width: 720px) {
+  .about { grid-template-columns: 1fr; gap: 1.5rem; }
+  .nav { gap: .9rem; }
+  .nav a { font-size: .8rem; }
+  .logo { font-size: 1.25rem; }
+}
+
+/* Matikan animasi bagi yang memilih mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+}
